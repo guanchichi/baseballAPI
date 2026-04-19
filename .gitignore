@@ -1,0 +1,72 @@
+# ===========================
+# Python
+# ===========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+env/
+venv/
+.venv/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ===========================
+# 資料庫設定與憑證 (CREDENTIALS)
+# ===========================
+config.py
+.env
+.env.local
+.env.*.local
+
+# ===========================
+# 大型影片檔案 (>100MB，不適合放 GitHub)
+# ===========================
+static/video/*.mp4
+static/video/*.avi
+static/video/*.mov
+static/video/*.mkv
+static/video/*.wmv
+static/video/*.flv
+
+# ===========================
+# IDE / 編輯器
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ===========================
+# 作業系統
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===========================
+# 日誌與暫存
+# ===========================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# ===========================
+# 資料庫檔案
+# ===========================
+*.db
+*.sqlite
+*.sqlite3

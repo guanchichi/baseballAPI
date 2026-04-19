@@ -1,0 +1,6 @@
+flask
+pyodbc
+requests
+beautifulsoup4
+selenium
+webdriver-manager
