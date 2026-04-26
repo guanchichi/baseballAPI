@@ -12,19 +12,22 @@
 
 ```
 baseballAPI/
-├── app.py                  # Flask 主程式，定義所有路由
-├── config.py               # 資料庫連線設定（不納入版控）
-├── config.example.py       # 設定檔範本
-├── requirements.txt        # Python 套件清單
-├── testingScript.py        # 爬蟲腳本（抓取 CPBL 比賽資料）
+├── app.py                      # Flask 主程式，定義所有路由
+├── config.py                   # 資料庫連線設定（不納入版控）
+├── config.example.py           # 設定檔範本
+├── requirements.txt            # Python 套件清單
 ├── controllers/
-│   ├── clip_controller.py  # Clip API 邏輯
-│   └── video_controller.py # Video API 邏輯
+│   ├── clip_controller.py      # Clip API 邏輯
+│   └── video_controller.py     # Video API 邏輯
 ├── models/
-│   ├── clip_model.py       # Clip 資料庫操作
-│   └── video_model.py      # Video 資料庫操作
+│   ├── clip_model.py           # Clip 資料庫操作
+│   └── video_model.py          # Video 資料庫操作
+├── script/
+│   ├── testingScript.py        # 爬取 CPBL 球員與名單資料，寫入 DB
+│   ├── match_crawler.py        # 爬取投打對決數據，寫入 DB
+│   └── cpbl_data/              # 爬蟲輸出暫存（不納入版控）
 └── static/
-    └── video/              # 存放比賽影片（不納入版控）
+    └── video/                  # 存放比賽影片（不納入版控）
 ```
 
 ## 安裝與啟動
@@ -235,6 +238,39 @@ POST /api/clip/search
 
 ---
 
+## 爬蟲腳本
+
+`script/` 目錄下的腳本用於從 [中華職棒官網](https://www.cpbl.com.tw) 抓取公開數據，供本系統的資料庫初始化使用。
+
+> 本爬蟲僅供學術與個人研究用途，請勿用於商業目的或大量自動化請求。
+
+| 腳本 | 說明 |
+|------|------|
+| `testingScript.py` | 使用 Selenium 爬取各球隊球員基本資料（姓名、守備位置、打投習慣），寫入 `Player` 與 `Roster` 表 |
+| `match_crawler.py` | 爬取全聯盟投打對決數據（打擊率、長打率等），寫入 `PlayerMatchup` 表 |
+
+### 執行前置需求
+
+```bash
+pip install requests pyodbc selenium webdriver-manager beautifulsoup4
+```
+
+`match_crawler.py` 需額外安裝：
+```bash
+pip install requests
+```
+
+### 執行方式
+
+```bash
+python script/testingScript.py   # 匯入球員與名單
+python script/match_crawler.py   # 匯入投打對決數據
+```
+
+資料庫連線同樣使用 Windows 整合驗證（`Trusted_Connection=yes`），執行前請確認 SQL Server 服務已啟動。
+
+---
+
 ## 資料庫 Schema（概覽）
 
 | 資料表 | 說明 |
@@ -245,3 +281,5 @@ POST /api/clip/search
 | `Video` | 影片檔案紀錄 |
 | `Clip` | 關鍵片段（關聯比賽狀態、球員） |
 | `GameState` | 球賽狀態（球數、好球數、出局數、比分） |
+| `Roster` | 球員年度名單（球員 ↔ 球隊 ↔ 年份） |
+| `PlayerMatchup` | 投打對決歷史數據（打率、長打率、三振等） |
